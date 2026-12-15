@@ -1,20 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f172a">
+
   <title>TeacherDesk</title>
+
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
+
   <script src="script.js" defer></script>
 </head>
+
 <body>
+
   <header class="topbar">
     <div>
       <p class="eyebrow">GESTION SCOLAIRE</p>
       <h1>TeacherDesk</h1>
     </div>
+
     <label class="trimester-picker">
       <span>Trimestre actif</span>
       <select id="activeTrimester" aria-label="Trimestre actif">
@@ -34,122 +41,322 @@
   </nav>
 
   <main>
+
+    <!-- TABLEAU DE BORD -->
     <section class="view active" id="dashboardView">
+
       <div class="section-heading">
-        <div><p class="eyebrow">VUE D'ENSEMBLE</p><h2>Tableau de bord</h2></div>
+        <div>
+          <p class="eyebrow">VUE D'ENSEMBLE</p>
+          <h2>Tableau de bord</h2>
+        </div>
+
         <span class="pill" id="dashboardTrimester">1er trimestre</span>
       </div>
+
       <div class="stats-grid">
-        <article class="stat-card"><span>Élèves inscrits</span><strong id="studentCount">0</strong></article>
-        <article class="stat-card"><span>Matières</span><strong>9</strong></article>
-        <article class="stat-card"><span>Moyenne de classe</span><strong id="classAverage">—</strong></article>
-        <article class="stat-card"><span>Notes complètes</span><strong id="completedCount">0/0</strong></article>
+
+        <article class="stat-card">
+          <span>Élèves inscrits</span>
+          <strong id="studentCount">0</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Matières</span>
+          <strong>9</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Moyenne de classe</span>
+          <strong id="classAverage">—</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Notes complètes</span>
+          <strong id="completedCount">0/0</strong>
+        </article>
+
       </div>
+
       <div class="panel">
-        <div class="panel-heading"><div><p class="eyebrow">ACCÈS RAPIDE</p><h3>Que souhaitez-vous faire ?</h3></div></div>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ACCÈS RAPIDE</p>
+            <h3>Que souhaitez-vous faire ?</h3>
+          </div>
+        </div>
+
         <div class="quick-actions">
           <button class="primary-btn" data-go="grades">Saisir les notes</button>
           <button class="secondary-btn" data-go="students">Gérer les élèves</button>
           <button class="secondary-btn" data-go="results">Voir le classement</button>
         </div>
       </div>
+
       <div class="panel">
-        <div class="panel-heading"><div><p class="eyebrow">APERÇU</p><h3>Meilleur résultat du trimestre</h3></div></div>
-        <p id="bestStudent" class="muted">Aucun résultat complet pour le moment.</p>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">APERÇU</p>
+            <h3>Meilleur résultat du trimestre</h3>
+          </div>
+        </div>
+
+        <p id="bestStudent" class="muted">
+          Aucun résultat complet pour le moment.
+        </p>
       </div>
-      <p class="local-note">Vos données sont enregistrées sur cet appareil. Pensez à exporter régulièrement les résultats en PDF.</p>
+
+      <p class="local-note">
+        Vos données sont enregistrées sur cet appareil.
+      </p>
+
     </section>
 
+
+    <!-- GESTION DES ÉLÈVES -->
     <section class="view" id="studentsView">
+
       <div class="section-heading">
-        <div><p class="eyebrow">LISTE DE LA CLASSE</p><h2>Gestion des élèves</h2></div>
+        <div>
+          <p class="eyebrow">LISTE DE LA CLASSE</p>
+          <h2>Gestion des élèves</h2>
+        </div>
+
         <button class="primary-btn" id="addStudentBtn">+ Ajouter</button>
       </div>
+
       <div class="toolbar">
-        <input id="studentSearch" type="search" placeholder="Rechercher un élève..." aria-label="Rechercher un élève">
+        <input
+          id="studentSearch"
+          type="search"
+          placeholder="Rechercher un élève..."
+          aria-label="Rechercher un élève"
+        >
+
         <span class="muted" id="studentListCount">0 élève</span>
       </div>
+
       <form id="studentForm" class="panel form-panel hidden">
+
         <h3 id="studentFormTitle">Ajouter un élève</h3>
+
         <label for="studentName">Nom complet</label>
-        <input id="studentName" type="text" maxlength="100" placeholder="Ex. : Awa Traoré" required>
+
+        <input
+          id="studentName"
+          type="text"
+          maxlength="100"
+          placeholder="Ex. : Awa Traoré"
+          required
+        >
+
         <div class="form-actions">
           <button class="primary-btn" type="submit">Enregistrer</button>
-          <button class="secondary-btn" type="button" id="cancelStudentBtn">Annuler</button>
+          <button class="secondary-btn" type="button" id="cancelStudentBtn">
+            Annuler
+          </button>
         </div>
+
         <p class="form-error" id="studentFormError" role="alert"></p>
+
       </form>
+
       <div id="studentsList" class="student-list"></div>
+
     </section>
 
+
+    <!-- SAISIE DES NOTES -->
     <section class="view" id="gradesView">
+
       <div class="section-heading">
-        <div><p class="eyebrow">ÉVALUATIONS</p><h2>Saisie des notes</h2></div>
+        <div>
+          <p class="eyebrow">ÉVALUATIONS</p>
+          <h2>Saisie des notes</h2>
+        </div>
+
         <span class="pill" id="gradeTrimester">1er trimestre</span>
       </div>
+
       <div class="panel">
+
         <label for="gradeStudent">Choisir un élève</label>
+
         <select id="gradeStudent"></select>
+
         <div class="student-navigation">
-          <button class="secondary-btn" id="previousStudent" type="button">← Précédent</button>
+          <button class="secondary-btn" id="previousStudent" type="button">
+            ← Précédent
+          </button>
+
           <span id="gradeStudentPosition" class="muted">0 / 0</span>
-          <button class="secondary-btn" id="nextStudent" type="button">Suivant →</button>
+
+          <button class="secondary-btn" id="nextStudent" type="button">
+            Suivant →
+          </button>
         </div>
+
         <div id="gradeInputs" class="grade-grid"></div>
+
+        <!-- TOTAL ET MOYENNE -->
         <div class="grade-footer">
-          <div><span class="muted">Moyenne</span><strong id="studentAverage">—</strong></div>
-          <button class="primary-btn" id="saveGradesBtn" type="button">Enregistrer les notes</button>
+
+          <div>
+            <span class="muted">Total des points</span>
+            <strong id="studentTotal">— / 90</strong>
+          </div>
+
+          <div>
+            <span class="muted">Moyenne</span>
+            <strong id="studentAverage">— / 10</strong>
+          </div>
+
+          <button class="primary-btn" id="saveGradesBtn" type="button">
+            Enregistrer les notes
+          </button>
+
         </div>
-        <p class="muted small">Chaque note est sur 10. La moyenne est calculée lorsque les 9 notes sont renseignées.</p>
+
+        <p class="muted small">
+          Chaque note est sur 10. Le total est calculé sur 90.
+          La moyenne est calculée lorsque les 9 notes sont renseignées.
+        </p>
+
         <p id="gradeMessage" class="success-message" role="status"></p>
+
       </div>
+
     </section>
 
+
+    <!-- RÉSULTATS ET CLASSEMENT -->
     <section class="view" id="resultsView">
+
       <div class="section-heading">
-        <div><p class="eyebrow">BILAN DE LA CLASSE</p><h2>Résultats et classement</h2></div>
-        <button class="primary-btn" id="exportPdfBtn">Exporter en PDF</button>
-      </div>
-      <div class="stats-grid compact-stats">
-        <article class="stat-card"><span>Moyenne de classe</span><strong id="resultsClassAverage">—</strong></article>
-        <article class="stat-card"><span>Meilleure moyenne</span><strong id="bestAverage">—</strong></article>
-        <article class="stat-card"><span>Plus faible moyenne</span><strong id="lowestAverage">—</strong></article>
-        <article class="stat-card"><span>Résultats complets</span><strong id="resultsCompleted">0/0</strong></article>
-      </div>
-      <div class="panel results-panel">
-        <div class="panel-heading"><h3>Classement des élèves</h3><span class="muted small" id="resultsTrimester">1er trimestre</span></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Rang</th><th>Élève</th><th>Moyenne /10</th></tr></thead>
-            <tbody id="resultsTable"><tr><td colspan="3" class="empty-cell">Aucun résultat complet.</td></tr></tbody>
-          </table>
+        <div>
+          <p class="eyebrow">BILAN DE LA CLASSE</p>
+          <h2>Résultats et classement</h2>
         </div>
-        <p class="muted small">Seuls les élèves ayant les 9 notes saisies apparaissent dans le classement.</p>
       </div>
+
+      <div class="stats-grid compact-stats">
+
+        <article class="stat-card">
+          <span>Moyenne de classe</span>
+          <strong id="resultsClassAverage">—</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Meilleure moyenne</span>
+          <strong id="bestAverage">—</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Plus faible moyenne</span>
+          <strong id="lowestAverage">—</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Résultats complets</span>
+          <strong id="resultsCompleted">0/0</strong>
+        </article>
+
+      </div>
+
+      <div class="panel results-panel">
+
+        <div class="panel-heading">
+          <h3>Classement des élèves</h3>
+
+          <span class="muted small" id="resultsTrimester">
+            1er trimestre
+          </span>
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Rang</th>
+                <th>Élève</th>
+                <th>Total /90</th>
+                <th>Moyenne /10</th>
+              </tr>
+            </thead>
+
+            <tbody id="resultsTable">
+              <tr>
+                <td colspan="4" class="empty-cell">
+                  Aucun résultat complet.
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <p class="muted small">
+          Seuls les élèves ayant les 9 notes saisies apparaissent dans le classement.
+        </p>
+
+      </div>
+
     </section>
 
+
+    <!-- HISTORIQUE -->
     <section class="view" id="historyView">
+
       <div class="section-heading">
-        <div><p class="eyebrow">ANNÉE SCOLAIRE</p><h2>Historique des trimestres</h2></div>
+        <div>
+          <p class="eyebrow">ANNÉE SCOLAIRE</p>
+          <h2>Historique des trimestres</h2>
+        </div>
       </div>
+
       <div id="historyCards" class="history-grid"></div>
-      <p class="local-note">Les notes de chaque trimestre sont conservées séparément. Changer de trimestre ne supprime aucune note.</p>
+
+      <p class="local-note">
+        Les notes de chaque trimestre sont conservées séparément.
+        Changer de trimestre ne supprime aucune note.
+      </p>
+
     </section>
+
   </main>
 
-  <footer>TeacherDesk · Gestion scolaire simplifiée</footer>
+  <footer>
+    TeacherDesk · Gestion scolaire simplifiée
+  </footer>
 
+
+  <!-- BOÎTE DE CONFIRMATION -->
   <dialog id="confirmDialog" class="confirm-dialog">
+
     <form method="dialog">
+
       <h3 id="confirmTitle">Confirmer</h3>
+
       <p id="confirmText"></p>
+
       <div class="form-actions">
-        <button class="danger-btn" id="confirmYes" value="yes">Supprimer</button>
-        <button class="secondary-btn" value="cancel">Annuler</button>
+
+        <button class="danger-btn" id="confirmYes" value="yes">
+          Supprimer
+        </button>
+
+        <button class="secondary-btn" value="cancel">
+          Annuler
+        </button>
+
       </div>
+
     </form>
+
   </dialog>
+
 </body>
 </html>
-
-
